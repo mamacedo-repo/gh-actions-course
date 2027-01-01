@@ -1,4 +1,4 @@
-name: Practica Propia - Python Matrix bidimensional
+name: Practica Propia - Python Matrix bidim exclude
 
 on: workflow_dispatch
 
