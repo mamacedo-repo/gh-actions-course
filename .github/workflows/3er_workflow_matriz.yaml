@@ -1,0 +1,25 @@
+name: Practica Propia - Python Matrix bidimensional
+
+on: workflow_dispatch
+
+jobs:
+    test:
+        runs-on: ${{ matrix.os }}
+
+        strategy:
+            matrix:
+                os: [ubuntu-latest, windows-latest]
+                python: ['3.10', '3.11', '3.12']
+                
+                exclude:
+                    - os: windows-latest
+                      python: '3.10'
+        
+        steps:
+            - name: Configure Python
+              uses: actions/setup-python@v5
+              with:
+                python-version: ${{ matrix.python }}
+
+            - name: Check Python version
+              run: python --version
